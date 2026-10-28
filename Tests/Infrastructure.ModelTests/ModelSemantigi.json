@@ -1,0 +1,2882 @@
+[
+  {
+    "Entity": "AkademikDonem",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "AktifMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BaslangicTarihi",
+        "Type": "System.DateOnly",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BitisTarihi",
+        "Type": "System.DateOnly",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [],
+    "ForeignKeys": []
+  },
+  {
+    "Entity": "Bildirim",
+    "Properties": [
+      {
+        "Name": "Baslik",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 200,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BildirimTuru",
+        "Type": "Domain.Enum.BildirimTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Icerik",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "IlgiliKayitId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "KullaniciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OkunduMu",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OkunmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:KullaniciId,OkunduMu,OlusturulmaZamani"
+    ],
+    "ForeignKeys": [
+      "KullaniciId->Kullanici(Id):NoAction:False:True:False:Kullanici:"
+    ]
+  },
+  {
+    "Entity": "Bolum",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 150,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "Kod",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "True:Kod"
+    ],
+    "ForeignKeys": []
+  },
+  {
+    "Entity": "BolumKullanici",
+    "Properties": [
+      {
+        "Name": "AyrilmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BolumId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "KatilmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "KullaniciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:KullaniciId",
+      "True:BolumId,KullaniciId"
+    ],
+    "ForeignKeys": [
+      "BolumId->Bolum(Id):NoAction:False:True:False:Bolum:",
+      "KullaniciId->Kullanici(Id):NoAction:False:True:False:Kullanici:"
+    ]
+  },
+  {
+    "Entity": "Ders",
+    "Properties": [
+      {
+        "Name": "Aciklama",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 150,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "AktifMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BolumId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersKodu",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "Kredi",
+        "Type": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "True:BolumId,DersKodu"
+    ],
+    "ForeignKeys": [
+      "BolumId->Bolum(Id):NoAction:False:True:False:Bolum:"
+    ]
+  },
+  {
+    "Entity": "DersAcilisi",
+    "Properties": [
+      {
+        "Name": "AkademikDonemId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Durum",
+        "Type": "Domain.Enum.DersAcilisDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "Kontenjan",
+        "Type": "System.Nullable`1[[System.Int32, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SubeKodu",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 20,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:AkademikDonemId",
+      "True:DersId,AkademikDonemId,SubeKodu"
+    ],
+    "ForeignKeys": [
+      "AkademikDonemId->AkademikDonem(Id):NoAction:False:True:False:AkademikDonem:",
+      "DersId->Ders(Id):NoAction:False:True:False:Ders:"
+    ]
+  },
+  {
+    "Entity": "DersHafta",
+    "Properties": [
+      {
+        "Name": "Aciklama",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BaslangicTarihi",
+        "Type": "System.Nullable`1[[System.DateOnly, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Baslik",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 200,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BitisTarihi",
+        "Type": "System.Nullable`1[[System.DateOnly, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "HaftaNumarasi",
+        "Type": "System.Int32",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YayindaMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "True:DersAcilisiId,HaftaNumarasi"
+    ],
+    "ForeignKeys": [
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:True:False:DersAcilisi:"
+    ]
+  },
+  {
+    "Entity": "DersKatilimTalebi",
+    "Properties": [
+      {
+        "Name": "BaslatanTaraf",
+        "Type": "Domain.Enum.KatilimTalebiBaslatan",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersOgretmenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Durum",
+        "Type": "Domain.Enum.KatilimTalebiDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OgrenciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SatirSurumu",
+        "Type": "System.Byte[]",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": true,
+        "Generated": "OnAddOrUpdate",
+        "IsShadowProperty": false,
+        "BeforeSave": "Ignore",
+        "AfterSave": "Ignore"
+      },
+      {
+        "Name": "YanitlanmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:OgrenciId",
+      "True:DersOgretmenId,OgrenciId"
+    ],
+    "ForeignKeys": [
+      "DersOgretmenId->DersOgretmen(Id):NoAction:False:True:False:DersOgretmen:",
+      "OgrenciId->Kullanici(Id):NoAction:False:True:False:Ogrenci:"
+    ]
+  },
+  {
+    "Entity": "DersOgrenci",
+    "Properties": [
+      {
+        "Name": "CikaranId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "CikarilmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersOgretmenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "KayitZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OgrenciDurumu",
+        "Type": "Domain.Enum.OgrenciDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OgrenciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:CikaranId",
+      "False:DersOgretmenId,DersAcilisiId",
+      "False:OgrenciId",
+      "True:DersAcilisiId,OgrenciId"
+    ],
+    "ForeignKeys": [
+      "CikaranId->Kullanici(Id):NoAction:False:False:False:CikaranKullanici:",
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:True:False:DersAcilisi:",
+      "DersOgretmenId,DersAcilisiId->DersOgretmen(Id,DersAcilisiId):NoAction:False:True:False:DersOgretmen:",
+      "OgrenciId->Kullanici(Id):NoAction:False:True:False:Ogrenci:"
+    ]
+  },
+  {
+    "Entity": "DersOgretmen",
+    "Properties": [
+      {
+        "Name": "AsilOgretmenMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "GorevlendirilmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OgretmenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "False:Id,DersAcilisiId",
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:OgretmenId",
+      "True:DersAcilisiId",
+      "True:DersAcilisiId,OgretmenId"
+    ],
+    "ForeignKeys": [
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:True:False:DersAcilisi:",
+      "OgretmenId->Kullanici(Id):NoAction:False:True:False:Ogretmen:"
+    ]
+  },
+  {
+    "Entity": "EgitimKaynagi",
+    "Properties": [
+      {
+        "Name": "Aciklama",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Baslik",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 200,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersHaftaId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaAdi",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": 255,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaAdresi",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaBoyutu",
+        "Type": "System.Nullable`1[[System.Int64, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "HariciAdres",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "KaynakTuru",
+        "Type": "Domain.Enum.KaynakTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "MimeTuru",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YayindaMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YukleyenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:DersAcilisiId",
+      "False:DersHaftaId",
+      "False:YukleyenId"
+    ],
+    "ForeignKeys": [
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:True:False:DersAcilisi:",
+      "DersHaftaId->DersHafta(Id):NoAction:False:False:False:DersHafta:",
+      "YukleyenId->Kullanici(Id):NoAction:False:True:False:YukleyenKullanici:"
+    ]
+  },
+  {
+    "Entity": "Kullanici",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "AktifMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Eposta",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 255,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OgrenciNumarasi",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SifreOzeti",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 255,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Soyad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "True:Eposta",
+      "True:OgrenciNumarasi"
+    ],
+    "ForeignKeys": []
+  },
+  {
+    "Entity": "KullaniciRol",
+    "Properties": [
+      {
+        "Name": "KullaniciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "RolId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      }
+    ],
+    "Keys": [
+      "True:KullaniciId,RolId"
+    ],
+    "Indexes": [
+      "False:RolId"
+    ],
+    "ForeignKeys": [
+      "KullaniciId->Kullanici(Id):NoAction:False:True:False:Kullanici:",
+      "RolId->Rol(Id):NoAction:False:True:False:Rol:"
+    ]
+  },
+  {
+    "Entity": "Mesaj",
+    "Properties": [
+      {
+        "Name": "DuzenlenmeZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GonderenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Icerik",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "MesajTuru",
+        "Type": "Domain.Enum.MesajTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SilinmeZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SohbetOdasiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YanitlananMesajId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:GonderenId",
+      "False:SohbetOdasiId,OlusturulmaZamani",
+      "False:YanitlananMesajId"
+    ],
+    "ForeignKeys": [
+      "GonderenId->Kullanici(Id):NoAction:False:True:False:Gonderen:",
+      "SohbetOdasiId->SohbetOdasi(Id):NoAction:False:True:False:SohbetOdasi:Mesajlar",
+      "YanitlananMesajId->Mesaj(Id):NoAction:False:False:False:YanitlananMesaj:"
+    ]
+  },
+  {
+    "Entity": "MesajEki",
+    "Properties": [
+      {
+        "Name": "DosyaAdi",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 255,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaAdresi",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaBoyutu",
+        "Type": "System.Int64",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "MesajId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "MimeTuru",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:MesajId"
+    ],
+    "ForeignKeys": [
+      "MesajId->Mesaj(Id):NoAction:False:True:False:Mesaj:Ekler"
+    ]
+  },
+  {
+    "Entity": "Notlandirma",
+    "Properties": [
+      {
+        "Name": "GeriBildirim",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "NotlandiranId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "NotlandirmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Puan",
+        "Type": "System.Nullable`1[[System.Decimal, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": 18,
+        "Scale": 2,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "TeslimId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YayindaMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:NotlandiranId",
+      "True:TeslimId"
+    ],
+    "ForeignKeys": [
+      "NotlandiranId->Kullanici(Id):NoAction:False:True:False:NotlandiranKullanici:",
+      "TeslimId->Teslim(Id):NoAction:True:True:False:Teslim:Notlandirma"
+    ]
+  },
+  {
+    "Entity": "Odev",
+    "Properties": [
+      {
+        "Name": "Aciklama",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "BaslangicZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Baslik",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 200,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "CalismaTuru",
+        "Type": "Domain.Enum.CalismaTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersHaftaId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersOgretmenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Durum",
+        "Type": "Domain.Enum.OdevDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "EnYuksekPuan",
+        "Type": "System.Nullable`1[[System.Decimal, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": 18,
+        "Scale": 2,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GecTeslimeIzinVer",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "NotlandirmaAktifMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OdevTuru",
+        "Type": "Domain.Enum.OdevTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturanId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SonTeslimZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "TeslimTuru",
+        "Type": "Domain.Enum.TeslimTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:DersAcilisiId",
+      "False:DersHaftaId",
+      "False:DersOgretmenId,DersAcilisiId",
+      "False:OlusturanId"
+    ],
+    "ForeignKeys": [
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:True:False:DersAcilisi:",
+      "DersHaftaId->DersHafta(Id):NoAction:False:False:False:DersHafta:",
+      "DersOgretmenId,DersAcilisiId->DersOgretmen(Id,DersAcilisiId):NoAction:False:True:False:DersOgretmen:",
+      "OlusturanId->Kullanici(Id):NoAction:False:True:False:OlusturanKullanici:"
+    ]
+  },
+  {
+    "Entity": "OdevCalismasi",
+    "Properties": [
+      {
+        "Name": "Durum",
+        "Type": "Domain.Enum.OdevCalismaDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GorevlendirilmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GrupId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OdevId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OgrenciId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SatirSurumu",
+        "Type": "System.Byte[]",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": true,
+        "Generated": "OnAddOrUpdate",
+        "IsShadowProperty": false,
+        "BeforeSave": "Ignore",
+        "AfterSave": "Ignore"
+      },
+      {
+        "Name": "TamamlanmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:GrupId,OdevId",
+      "False:OgrenciId",
+      "True:OdevId,GrupId",
+      "True:OdevId,OgrenciId"
+    ],
+    "ForeignKeys": [
+      "GrupId,OdevId->OdevGrubu(Id,OdevId):NoAction:False:False:False:Grup:",
+      "OdevId->Odev(Id):NoAction:False:True:False:Odev:",
+      "OgrenciId->Kullanici(Id):NoAction:False:False:False:Ogrenci:"
+    ]
+  },
+  {
+    "Entity": "OdevGrubu",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 150,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OdevId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "False:Id,OdevId",
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:OdevId"
+    ],
+    "ForeignKeys": [
+      "OdevId->Odev(Id):NoAction:False:True:False:Odev:"
+    ]
+  },
+  {
+    "Entity": "OdevGrupUyesi",
+    "Properties": [
+      {
+        "Name": "GrupId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "KatilmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OgrenciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      }
+    ],
+    "Keys": [
+      "True:GrupId,OgrenciId"
+    ],
+    "Indexes": [
+      "False:OgrenciId"
+    ],
+    "ForeignKeys": [
+      "GrupId->OdevGrubu(Id):NoAction:False:True:False:Grup:Uyeler",
+      "OgrenciId->Kullanici(Id):NoAction:False:True:False:Ogrenci:"
+    ]
+  },
+  {
+    "Entity": "Rol",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 50,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "True:Ad"
+    ],
+    "ForeignKeys": []
+  },
+  {
+    "Entity": "SohbetOdasi",
+    "Properties": [
+      {
+        "Name": "Ad",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": 200,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "AktifMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersAcilisiId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersHaftaId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DersOgretmenId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "OdevCalismasiId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturanId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SohbetTuru",
+        "Type": "Domain.Enum.SohbetTuru",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:DersAcilisiId",
+      "False:DersHaftaId",
+      "False:DersOgretmenId",
+      "False:OlusturanId",
+      "True:OdevCalismasiId"
+    ],
+    "ForeignKeys": [
+      "DersAcilisiId->DersAcilisi(Id):NoAction:False:False:False:DersAcilisi:",
+      "DersHaftaId->DersHafta(Id):NoAction:False:False:False:DersHafta:",
+      "DersOgretmenId->DersOgretmen(Id):NoAction:False:False:False:DersOgretmen:",
+      "OdevCalismasiId->OdevCalismasi(Id):NoAction:True:False:False:OdevCalismasi:SohbetOdasi",
+      "OlusturanId->Kullanici(Id):NoAction:False:True:False:OlusturanKullanici:"
+    ]
+  },
+  {
+    "Entity": "SohbetUyesi",
+    "Properties": [
+      {
+        "Name": "AyrilmaZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "KatilmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "KullaniciId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SessizeAlindiMi",
+        "Type": "System.Boolean",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SohbetOdasiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "SonOkunanMesajId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:KullaniciId",
+      "False:SonOkunanMesajId",
+      "True:SohbetOdasiId,KullaniciId"
+    ],
+    "ForeignKeys": [
+      "KullaniciId->Kullanici(Id):NoAction:False:True:False:Kullanici:",
+      "SohbetOdasiId->SohbetOdasi(Id):NoAction:False:True:False:SohbetOdasi:Uyeler",
+      "SonOkunanMesajId->Mesaj(Id):NoAction:False:False:False:SonOkunanMesaj:"
+    ]
+  },
+  {
+    "Entity": "Teslim",
+    "Properties": [
+      {
+        "Name": "BaglantiAdresi",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Durum",
+        "Type": "Domain.Enum.TeslimDurumu",
+        "IsNullable": false,
+        "MaxLength": 30,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "GuncellenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Icerik",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "IncelemeGeriBildirimi",
+        "Type": "System.String",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "IncelemeZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "InceleyenId",
+        "Type": "System.Nullable`1[[System.Guid, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OdevCalismasiId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "OlusturulmaZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "RevizyonNumarasi",
+        "Type": "System.Int32",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "TeslimEdenId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "TeslimZamani",
+        "Type": "System.Nullable`1[[System.DateTimeOffset, System.Private.CoreLib, Version=9.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsNullable": true,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:InceleyenId",
+      "False:TeslimEdenId",
+      "True:OdevCalismasiId,RevizyonNumarasi"
+    ],
+    "ForeignKeys": [
+      "InceleyenId->Kullanici(Id):NoAction:False:False:False:InceleyenKullanici:",
+      "OdevCalismasiId->OdevCalismasi(Id):NoAction:False:True:False:OdevCalismasi:Teslimler",
+      "TeslimEdenId->Kullanici(Id):NoAction:False:True:False:TeslimEdenKullanici:"
+    ]
+  },
+  {
+    "Entity": "TeslimDosyasi",
+    "Properties": [
+      {
+        "Name": "DosyaAdi",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 255,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaAdresi",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "DosyaBoyutu",
+        "Type": "System.Int64",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "Id",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "OnAdd",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Throw"
+      },
+      {
+        "Name": "MimeTuru",
+        "Type": "System.String",
+        "IsNullable": false,
+        "MaxLength": 100,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "TeslimId",
+        "Type": "System.Guid",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      },
+      {
+        "Name": "YuklenmeZamani",
+        "Type": "System.DateTimeOffset",
+        "IsNullable": false,
+        "MaxLength": null,
+        "Precision": null,
+        "Scale": null,
+        "IsConcurrencyToken": false,
+        "Generated": "Never",
+        "IsShadowProperty": false,
+        "BeforeSave": "Save",
+        "AfterSave": "Save"
+      }
+    ],
+    "Keys": [
+      "True:Id"
+    ],
+    "Indexes": [
+      "False:TeslimId"
+    ],
+    "ForeignKeys": [
+      "TeslimId->Teslim(Id):NoAction:False:True:False:Teslim:Dosyalar"
+    ]
+  }
+]
