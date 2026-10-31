@@ -1,24 +1,34 @@
+using Api;
 using Infrastructure;
 using Infrastructure.Mapping;
 using Application;
+using Scalar.AspNetCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddOpenApi();
 if (builder.Environment.IsDevelopment())
 {
-        builder.Configuration.AddUserSecrets("7f93188f-fe30-4e6a-918d-8b64e84313a5");
+    builder.Configuration.AddUserSecrets("7f93188f-fe30-4e6a-918d-8b64e84313a5");
 }
 
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddMediatR(config => config.RegisterServicesFromAssembly(AssemblyReference.Assembly));
+builder.Services.AddMediatR(config =>
+    config.RegisterServicesFromAssembly(AssemblyReference.Assembly));
 builder.Services.AddAutoMapper(config => { }, typeof(MappingProfile).Assembly);
-var app = builder.Build();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddControllers();
+builder.Services.AddOpenApi();
 
-// Configure the HTTP request pipeline.
+var app = builder.Build();
+app.UseExceptionHandler();
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi();       
+    app.MapScalarApiReference(); 
 }
 
 app.UseHttpsRedirection();
+app.MapControllers();
+
 app.Run();
