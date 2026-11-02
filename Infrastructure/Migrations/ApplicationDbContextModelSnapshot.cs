@@ -419,6 +419,9 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("ad");
 
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("bit");
+
                     b.HasKey("Id");
 
                     b.HasIndex("Ad")

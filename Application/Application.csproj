@@ -9,11 +9,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MediatR" Version="14.2.0" />
-    <PackageReference Include="Microsoft.AspNet.Identity.EntityFramework" Version="2.2.4" />
-    <PackageReference Include="Microsoft.Identity.Client" Version="4.92.0" />
-  </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Feature\Query\" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="AutoMapper">

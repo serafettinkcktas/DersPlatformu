@@ -1,6 +1,3 @@
 namespace Application.Feature.Command.Faculty.Create;
 
-public class CreateFacultyResponse
-{
-    
-}
+public sealed record CreateFacultyResponse(Guid Id ,string Ad);

@@ -8,10 +8,9 @@ namespace Infrastructure.Repository;
 public class FacultyRepository(ApplicationDbContext dbContext) : IFacultyRepository
 {
     
-    public Task Add(Fakulte fakulte, CancellationToken cancellationToken = default)
+    public void Add(Fakulte fakulte, CancellationToken cancellationToken = default)
     {
         dbContext.Fakulteler.Add(fakulte);
-        return Task.CompletedTask;
     }
 
     public async Task<List<Fakulte>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -29,19 +28,18 @@ public class FacultyRepository(ApplicationDbContext dbContext) : IFacultyReposit
     {
         return await dbContext.Fakulteler.FirstOrDefaultAsync(f => f.Id == fakulteId, cancellationToken);
     }
-
-    public async Task<Fakulte?> GetByNameAsync(string fakulteAdi, CancellationToken cancellationToken = default)
+    
+    public async Task<List<Fakulte>> SearchByNameAsync(string? aranan, CancellationToken cancellationToken = default)
     {
-       return await dbContext.Fakulteler.FirstOrDefaultAsync(f => f.Ad == fakulteAdi, cancellationToken);
-    }
+        var query = dbContext.Fakulteler.AsNoTracking();
 
-    public async Task<List<Fakulte>> SearchByNameAsync(string aranan, CancellationToken cancellationToken = default)
-    {
-        return await dbContext.Fakulteler
-            .AsNoTracking()
-            .Where(f => f.Ad.Contains(aranan))
-            .OrderBy(f => f.Ad)
-            .ToListAsync(cancellationToken);
+        if (!string.IsNullOrWhiteSpace(aranan))
+        {
+            var term = aranan.Trim();
+            query = query.Where(f => f.Ad.Contains(term) && f.AktifMi);
+        }
+
+        return await query.OrderBy(f => f.Ad).ToListAsync(cancellationToken);
     }
 
     /// <summary>
