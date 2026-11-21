@@ -1,4 +1,6 @@
 using Domain.Exceptions;
+using Domain.Exceptions.Department;
+using Domain.Exceptions.Faculty;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,6 +28,15 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             Title = title,
             Detail = status == 500 ? "Beklenmeyen bir hata oluştu." : exception.Message
         };
+        // cakisma varsa geri donuste bir id verecegim ki bolume git yapilabilsin.
+        // TODO : bolume git kisminda yetki kontrolu yapilmali yani a fakultesindeki bir ksii b fakultesine gidememeli 
+        switch (exception)
+        {
+            case DepartmentNameExistsException dex:
+                problem.Extensions["bolumId"] = dex.bolumId;
+                problem.Extensions["bolumAdi"] = dex.bolumAdi;
+                break;
+        }
 
         httpContext.Response.StatusCode = status;
         await httpContext.Response.WriteAsJsonAsync(problem, cancellationToken);

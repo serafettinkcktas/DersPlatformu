@@ -112,15 +112,12 @@ namespace Infrastructure.Migrations
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("ad");
 
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("FakulteId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("fakulte_id");
-
-                    b.Property<string>("Kod")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("nvarchar(30)")
-                        .HasColumnName("kod");
 
                     b.Property<DateTimeOffset>("OlusturulmaZamani")
                         .HasColumnType("datetimeoffset")
@@ -129,9 +126,6 @@ namespace Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("FakulteId");
-
-                    b.HasIndex("Kod")
-                        .IsUnique();
 
                     b.ToTable("bolum", (string)null);
                 });
