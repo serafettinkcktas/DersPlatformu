@@ -15,4 +15,11 @@
       <HintPath>..\..\..\.nuget\packages\automapper\16.2.0\lib\net9.0\AutoMapper.dll</HintPath>
     </Reference>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Feature\Command\Semester\Close\" />
+    <Folder Include="Feature\Command\Semester\Delete\" />
+    <Folder Include="Feature\Command\Semester\Update\" />
+    <Folder Include="Feature\Query\Semester\GetAll\" />
+    <Folder Include="Feature\Query\Semester\GetById\" />
+  </ItemGroup>
 </Project>

@@ -43,7 +43,7 @@ namespace Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("baslangic_tarihi");
 
-                    b.Property<DateOnly>("BitisTarihi")
+                    b.Property<DateOnly?>("BitisTarihi")
                         .HasColumnType("date")
                         .HasColumnName("bitis_tarihi");
 
