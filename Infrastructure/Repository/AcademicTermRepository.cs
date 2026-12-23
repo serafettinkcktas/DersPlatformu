@@ -1,4 +1,5 @@
 using Domain.Entity;
+using Domain.Enum;
 using Domain.Interface;
 using Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -20,7 +21,13 @@ public class AcademicTermRepository(ApplicationDbContext context) : IAcademicTer
     public async Task<AkademikDonem?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
         return await context.AkademikDonemler
-            .FirstOrDefaultAsync(a => a.Id == id, cancellationToken);
+            .FirstOrDefaultAsync(a => a.Id == id && a.AktifMi, cancellationToken);
+    }
+
+    public async Task<AkademikDonem?> GetActiveAsync(CancellationToken cancellationToken = default)
+    {
+        return await context.AkademikDonemler
+            .FirstOrDefaultAsync(d => d.AktifMi && d.Durum == DonemDurumu.AKTIF, cancellationToken);
     }
 
     public async Task<List<AkademikDonem>> SearchByNameAsync(string? aranan, CancellationToken cancellationToken = default)

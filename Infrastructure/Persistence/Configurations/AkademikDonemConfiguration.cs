@@ -14,6 +14,7 @@ public sealed class AkademikDonemConfiguration : IEntityTypeConfiguration<Akadem
         builder.Property(x => x.Ad).HasColumnName("ad").IsRequired().HasMaxLength(100);
         builder.Property(x => x.BaslangicTarihi).HasColumnName("baslangic_tarihi");
         builder.Property(x => x.BitisTarihi).HasColumnName("bitis_tarihi");
+        builder.Property(x => x.Durum).HasColumnName("durum").HasConversion<string>().HasMaxLength(30).IsRequired();
         builder.Property(x => x.AktifMi).HasColumnName("aktif_mi");
     }
 }

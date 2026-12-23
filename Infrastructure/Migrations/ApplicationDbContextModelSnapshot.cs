@@ -47,6 +47,12 @@ namespace Infrastructure.Migrations
                         .HasColumnType("date")
                         .HasColumnName("bitis_tarihi");
 
+                    b.Property<string>("Durum")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)")
+                        .HasColumnName("durum");
+
                     b.HasKey("Id");
 
                     b.ToTable("akademik_donem", (string)null);

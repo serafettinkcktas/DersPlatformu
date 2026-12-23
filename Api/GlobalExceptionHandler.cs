@@ -1,6 +1,7 @@
 using Domain.Exceptions;
 using Domain.Exceptions.Department;
 using Domain.Exceptions.Faculty;
+using Domain.Exceptions.Semester;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
@@ -35,6 +36,10 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
             case DepartmentNameExistsException dex:
                 problem.Extensions["bolumId"] = dex.bolumId;
                 problem.Extensions["bolumAdi"] = dex.bolumAdi;
+                break;
+            case ActiveSemesterExistsException sex:
+                problem.Extensions["donemId"] = sex.donemId;
+                problem.Extensions["donemAdi"] = sex.donemAdi;
                 break;
         }
 

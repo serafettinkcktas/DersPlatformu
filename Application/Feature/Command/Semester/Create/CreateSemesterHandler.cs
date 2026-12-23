@@ -1,5 +1,7 @@
 using Application.Abstractions.Persistence;
 using Domain.Entity;
+using Domain.Enum;
+using Domain.Exceptions.Semester;
 using Domain.Interface;
 using MediatR;
 
@@ -10,6 +12,16 @@ public class CreateSemesterHandler(IUnitOfWork unitOfWork, IAcademicTermReposito
 {
     public async Task<CreateSemesterResponse> Handle(CreateSemesterRequest request, CancellationToken cancellationToken)
     {
+        // Bitiş tarihi verildiyse başlangıçtan sonra olmalı (EndDate nullable olsa da olmasa da çalışır)
+        DateOnly? bitis = request.EndDate;
+        if (bitis.HasValue && bitis.Value <= request.StartDate)
+            throw new SemesterEndDateInvalidException(request.StartDate, bitis.Value);
+
+        // Şimdilik aynı anda yalnız bir açık dönem olabilir; yenisi için önce o kapatılmalı
+        var aktifDonem = await repository.GetActiveAsync(cancellationToken);
+        if (aktifDonem is not null)
+            throw new ActiveSemesterExistsException(aktifDonem.Id, aktifDonem.Ad);
+
         string name = string.IsNullOrWhiteSpace(request.Name)
             ? CreateTermName(request.StartDate, request.EndDate)
             : request.Name.Trim();
@@ -20,6 +32,7 @@ public class CreateSemesterHandler(IUnitOfWork unitOfWork, IAcademicTermReposito
             Ad = name,
             BaslangicTarihi = request.StartDate,
             BitisTarihi = request.EndDate,
+            Durum = DonemDurumu.AKTIF,
             AktifMi = true
         };
         repository.Create(donem, cancellationToken);
