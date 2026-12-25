@@ -15,7 +15,11 @@ public class AcademicTermRepository(ApplicationDbContext context) : IAcademicTer
 
     public async Task<List<AkademikDonem>> GetAllAsync(CancellationToken cancellationToken = default)
     {
-        return await context.AkademikDonemler.ToListAsync(cancellationToken);
+        return await context.AkademikDonemler
+            .AsNoTracking()
+            .Where(d => d.AktifMi)
+            .OrderByDescending(d => d.BaslangicTarihi)
+            .ToListAsync(cancellationToken);
     }
 
     public async Task<AkademikDonem?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)

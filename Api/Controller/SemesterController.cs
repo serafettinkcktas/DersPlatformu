@@ -1,6 +1,7 @@
 using Application.Feature.Command.Semester.Close;
 using Application.Feature.Command.Semester.Create;
 using Application.Feature.Command.Semester.Reopen;
+using Application.Feature.Query.Semester.GetAll;
 using Domain.Enum;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -34,6 +35,13 @@ public class SemesterController(ISender sender) : BaseController(sender)
     public async Task<IActionResult> ReopenSemester(Guid id, CancellationToken cancellationToken)
     {
         var response = await _sender.Send(new ReopenSemesterRequest(id), cancellationToken);
+        return Ok(response);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAllSemesters(CancellationToken cancellationToken)
+    {
+        var response = await _sender.Send(new GetAllSemestersRequest(), cancellationToken);
         return Ok(response);
     }
 
