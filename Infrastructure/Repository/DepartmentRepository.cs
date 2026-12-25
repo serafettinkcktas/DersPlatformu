@@ -25,12 +25,12 @@ public class DepartmentRepository(ApplicationDbContext context) : IDepartmentRep
 
     public async Task<List<Bolum>> SearchByNameAsync(string? aranan, CancellationToken cancellationToken = default)
     {
-        var query = context.Bolumler.AsNoTracking();
+        var query = context.Bolumler.AsNoTracking().Where(f => f.AktifMi);
 
         if (!string.IsNullOrWhiteSpace(aranan))
         {
             var term = aranan.Trim();
-            query = query.Where(f => f.Ad.Contains(term) && f.AktifMi);
+            query = query.Where(f => f.Ad.Contains(term));
         }
 
         return await query.OrderBy(f => f.Ad).ToListAsync(cancellationToken);

@@ -31,12 +31,12 @@ public class FacultyRepository(ApplicationDbContext dbContext) : IFacultyReposit
     
     public async Task<List<Fakulte>> SearchByNameAsync(string? aranan, CancellationToken cancellationToken = default)
     {
-        var query = dbContext.Fakulteler.AsNoTracking();
+        var query = dbContext.Fakulteler.AsNoTracking().Where(f => f.AktifMi);
 
         if (!string.IsNullOrWhiteSpace(aranan))
         {
             var term = aranan.Trim();
-            query = query.Where(f => f.Ad.Contains(term) && f.AktifMi);
+            query = query.Where(f => f.Ad.Contains(term));
         }
 
         return await query.OrderBy(f => f.Ad).ToListAsync(cancellationToken);
