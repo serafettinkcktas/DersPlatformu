@@ -16,6 +16,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IE
         {
             NotFoundException => (StatusCodes.Status404NotFound, "Bulunamadı"),
             ConflictException => (StatusCodes.Status409Conflict, "Çakışma"),
+            UnauthorizedException => (StatusCodes.Status401Unauthorized, "Yetkisiz"),
             DomainException   => (StatusCodes.Status400BadRequest, "Geçersiz istek"),
             _                 => (StatusCodes.Status500InternalServerError, "Sunucu hatası")
         };

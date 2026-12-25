@@ -9,6 +9,5 @@ public class RegisterRequest : IRequest<RegisterResponse>
     public string Soyad { get; set; } = string.Empty;
     public string Eposta { get; set; } = string.Empty;
     public string Parola { get; set; } = string.Empty;
-    public Guid? BolumId { get; set; }
     public string? OgrenciNumarasi { get; set; }  = string.Empty;
 }

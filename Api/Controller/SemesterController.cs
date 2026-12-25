@@ -1,7 +1,9 @@
 using Application.Feature.Command.Semester.Close;
 using Application.Feature.Command.Semester.Create;
 using Application.Feature.Command.Semester.Reopen;
+using Domain.Enum;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controller;
@@ -11,6 +13,7 @@ public class SemesterController(ISender sender) : BaseController(sender)
 {
     private readonly ISender _sender = sender;
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpPost]
     public async Task<IActionResult> CreateSemester(CreateSemesterRequest request,CancellationToken cancellationToken)
     {
@@ -18,6 +21,7 @@ public class SemesterController(ISender sender) : BaseController(sender)
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpPost("{id:guid}")]
     public async Task<IActionResult> CloseSemester(Guid id, CancellationToken cancellationToken)
     {
@@ -25,6 +29,7 @@ public class SemesterController(ISender sender) : BaseController(sender)
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpPost("{id:guid}")]
     public async Task<IActionResult> ReopenSemester(Guid id, CancellationToken cancellationToken)
     {

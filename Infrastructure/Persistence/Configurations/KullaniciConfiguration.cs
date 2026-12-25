@@ -17,7 +17,7 @@ public sealed class KullaniciConfiguration : IEntityTypeConfiguration<Kullanici>
         builder.Property(x => x.Eposta).HasColumnName("eposta").IsRequired().HasMaxLength(255);
         builder.Property(x => x.SifreHash).HasColumnName("sifre_hash").IsRequired().HasMaxLength(255);
         builder.Property(x => x.OgrenciNumarasi).HasColumnName("ogrenci_numarasi").HasMaxLength(30);
-        builder.Property(x => x.BolumId).HasColumnName("bolum_id").IsRequired();
+        builder.Property(x => x.BolumId).HasColumnName("bolum_id");
         builder.Property(x => x.Rol).HasColumnName("rol").HasConversion<string>().HasMaxLength(30).IsRequired();
         builder.Property(x => x.AktifMi).HasColumnName("aktif_mi");
         builder.Property(x => x.OlusturulmaZamani).HasColumnName("olusturulma_zamani");

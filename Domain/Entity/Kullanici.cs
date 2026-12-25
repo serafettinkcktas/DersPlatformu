@@ -10,10 +10,10 @@ public class Kullanici
     public string Eposta { get; set; } = string.Empty;
     public string SifreHash { get; set; } = string.Empty;
     public string? OgrenciNumarasi { get; set; }
-    public Guid BolumId { get; set; }
+    public Guid? BolumId { get; set; }
     public Rol Rol { get; set; }
     public bool AktifMi { get; set; } = true;
     public DateTimeOffset OlusturulmaZamani { get; set; } = DateTime.Now;
     public DateTimeOffset GuncellenmeZamani { get; set; } = DateTime.Now;
-    public Bolum Bolum { get; set; } = null!;
+    public Bolum? Bolum { get; set; }
 }

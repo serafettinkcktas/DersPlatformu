@@ -4,7 +4,9 @@ using Application.Feature.Query.Department.GetAll;
 using Application.Feature.Query.Department.GetByFacultyId;
 using Application.Feature.Query.Department.GetById;
 using Application.Feature.Query.Department.Search;
+using Domain.Enum;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controller;
@@ -13,6 +15,7 @@ namespace Api.Controller;
 public class DepartmentController(ISender sender) : BaseController(sender)
 {
     private readonly ISender _sender = sender;
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpPost]
     public async Task<IActionResult> CreateDepartment([FromBody] CreateDepartmentRequest request,  CancellationToken cancellationToken)
     {
@@ -51,6 +54,7 @@ public class DepartmentController(ISender sender) : BaseController(sender)
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpDelete]
     public async Task<IActionResult> DeleteDepartment([FromBody] DeleteDepartmentRequest request,
         CancellationToken cancellationToken)

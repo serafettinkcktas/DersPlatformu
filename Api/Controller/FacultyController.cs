@@ -3,7 +3,9 @@ using Application.Feature.Command.Faculty.Delete;
 using Application.Feature.Query.Faculty.GetAll;
 using Application.Feature.Query.Faculty.GetById;
 using Application.Feature.Query.Faculty.Search;
+using Domain.Enum;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controller;
@@ -20,6 +22,7 @@ public class FacultyController(ISender sender) : BaseController(sender)
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpPost]
     public async Task<IActionResult> CreateFaculty(CreateFacultyRequest request, CancellationToken cancellationToken)
     {
@@ -34,6 +37,7 @@ public class FacultyController(ISender sender) : BaseController(sender)
         return Ok(response);
     }
 
+    [Authorize(Roles = nameof(Rol.YONETICI))]
     [HttpDelete]
     public async Task<IActionResult> DeleteFaculty([FromBody]DeleteFacultyRequest request, CancellationToken cancellationToken)
     {

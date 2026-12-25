@@ -447,7 +447,7 @@ namespace Infrastructure.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("aktif_mi");
 
-                    b.Property<Guid>("BolumId")
+                    b.Property<Guid?>("BolumId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("bolum_id");
 
@@ -1213,8 +1213,7 @@ namespace Infrastructure.Migrations
                     b.HasOne("Domain.Entity.Bolum", "Bolum")
                         .WithMany()
                         .HasForeignKey("BolumId")
-                        .OnDelete(DeleteBehavior.NoAction)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Bolum");
                 });

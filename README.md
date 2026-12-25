@@ -15,7 +15,7 @@ Clean Architecture, .NET 9.
 
 ## Temel kavramlar
 
-- `Kullanici`: Tek rolü olan kullanıcı (`OGRENCI`, `OGRETMEN`, `YONETICI`) ve bağlı olduğu `Bolum`.
+- `Kullanici`: Tek rolü olan kullanıcı (`OGRENCI`, `OGRETMEN`, `YONETICI`, `BOLUM_YONETICISI`) ve varsa bağlı olduğu `Bolum`. Kayıt olan kullanıcı `OGRENCI` olur, bölümü boştur.
 - `Ders` ve `DersAcilisi`: Bir dersin dönem ve şube bazlı açılışı.
 - `DersKatilimci`: Açılışa katılan öğretmen veya öğrenci. Öğretmen öğrenciyi doğrudan ekler, öğrenci başvuru yapamaz.
 - `DersModul`: Açılışa serbestçe eklenen ders modülleri; kaynaklar, ödevler ve modül sohbeti buna bağlanır.
@@ -32,6 +32,29 @@ Bağlantı dizesi repoya konmaz, user-secrets ile verilir:
 
 ```
 dotnet user-secrets set "ConnectionStrings:SqlServer" "Server=localhost;Database=DersPlatformuDb;User Id=sa;Password=<sifre>;TrustServerCertificate=True;" --project Infrastructure
+```
+
+Giriş için kullanılan JWT ayarları da user-secrets ile verilir; `Jwt:Key`, `Jwt:Issuer` ve `Jwt:Audience` olmadan uygulama açılmaz. `Jwt:Key` en az 32 karakter olmalıdır, örneğin `openssl rand -base64 48` ile üretilebilir.
+
+```
+dotnet user-secrets set "Jwt:Key" "<en-az-32-karakterlik-anahtar>" --project Infrastructure
+dotnet user-secrets set "Jwt:Issuer" "<issuer>" --project Infrastructure
+dotnet user-secrets set "Jwt:Audience" "<audience>" --project Infrastructure
+```
+
+Token süresi isteğe bağlı olarak saat cinsinden değiştirilebilir (varsayılan 8):
+
+```
+dotnet user-secrets set "Jwt:SureSaat" "<saat>" --project Infrastructure
+```
+
+İsteğe bağlı: hiç yönetici yoksa, uygulama açılırken aşağıdaki bilgilerle ilk yönetici oluşturulur. Dördünden biri eksikse bu adım atlanır.
+
+```
+dotnet user-secrets set "IlkYonetici:Ad" "<ad>" --project Infrastructure
+dotnet user-secrets set "IlkYonetici:Soyad" "<soyad>" --project Infrastructure
+dotnet user-secrets set "IlkYonetici:Eposta" "<eposta>" --project Infrastructure
+dotnet user-secrets set "IlkYonetici:Parola" "<parola>" --project Infrastructure
 ```
 
 Veritabanını oluşturmak veya güncellemek için:
